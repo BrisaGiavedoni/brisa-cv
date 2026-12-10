@@ -236,13 +236,14 @@ export const profile = {
     },
     {
       name: 'ADAPets',
-      category: 'REACT · WEB APP',
+      category: 'REACT · PRODUCCIÓN',
       roleBadge: 'Frontend React',
-      status: 'Destacado en GitHub',
+      status: 'Online en Netlify',
       description:
         'Aplicación web de adopción de mascotas construida en React con componentes reutilizables y diseño CSS 100% responsivo.',
       stack: ['React.js', 'JavaScript', 'CSS Responsivo', 'UX'],
       repoUrl: 'https://github.com/BrisaGiavedoni/ADAPets',
+      liveUrl: 'https://adapets.netlify.app/',
     },
     {
       name: 'Módulo Estacionamiento · Odoo 18',
