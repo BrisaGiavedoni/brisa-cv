@@ -1,7 +1,7 @@
 {
   "username": "BrisaGiavedoni",
-  "lastSyncedAt": "2026-12-10T21:20:52.195Z",
-  "publicRepos": 17,
+  "lastSyncedAt": "2026-12-10T21:47:26.650Z",
+  "publicRepos": 18,
   "followers": 9,
   "following": 13,
   "avatarUrl": "https://avatars.githubusercontent.com/u/211418039?v=4",
@@ -9,12 +9,17 @@
     {
       "name": "JavaScript",
       "count": 8,
-      "percent": 57
+      "percent": 53
     },
     {
       "name": "HTML",
       "count": 4,
-      "percent": 29
+      "percent": 27
+    },
+    {
+      "name": "Astro",
+      "count": 1,
+      "percent": 7
     },
     {
       "name": "CSS",
@@ -28,6 +33,15 @@
     }
   ],
   "recentRepos": [
+    {
+      "name": "brisa-cv",
+      "description": "CV dinámico de Brisa Naiara Giavedoni (Astro + Tailwind) con updates diarios automáticos en GitHub",
+      "language": "Astro",
+      "url": "https://github.com/BrisaGiavedoni/brisa-cv",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2026-12-10T21:46:40Z"
+    },
     {
       "name": "Mi-Portfolio",
       "description": "Mi portfolio personal en el que presento proyectos y prácticas de programación.",
@@ -72,15 +86,6 @@
       "homepage": "",
       "stars": 0,
       "updatedAt": "2025-12-20T18:08:59Z"
-    },
-    {
-      "name": "Books-Champions",
-      "description": "Repositorio público en desarrollo continuo.",
-      "language": "HTML",
-      "url": "https://github.com/BrisaGiavedoni/Books-Champions",
-      "homepage": "",
-      "stars": 0,
-      "updatedAt": "2025-12-20T17:22:57Z"
     }
   ],
   "pulseHistory": [
