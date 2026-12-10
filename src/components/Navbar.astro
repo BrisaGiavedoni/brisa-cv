@@ -23,17 +23,17 @@ const navLinks = [
         <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-cyan-400 ring-2 ring-[var(--bg-canvas)]"></span>
       </span>
       <div class="leading-tight">
-        <span class="block font-mono text-xs font-bold tracking-[0.16em] text-[var(--text-primary)]">
+        <span class="block whitespace-nowrap font-mono text-xs font-bold tracking-[0.16em] text-[var(--text-primary)]">
           {profile.brandHandle}
         </span>
-        <span class="block font-mono text-[10px] tracking-wider text-[var(--text-muted)]">
+        <span class="block whitespace-nowrap font-mono text-[10px] tracking-wider text-[var(--text-muted)]">
           FULL STACK CV · LIVE
         </span>
       </div>
     </a>
 
     <!-- Desktop Links -->
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegación principal">
       {
         navLinks.map((link) => (
           <a
@@ -73,7 +73,7 @@ const navLinks = [
         type="button"
         aria-label="Abrir menú"
         aria-expanded="false"
-        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] md:hidden"
+        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] lg:hidden"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -85,7 +85,7 @@ const navLinks = [
   <!-- Mobile Drawer -->
   <div
     id="mobile-menu-panel"
-    class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-4 py-4 md:hidden"
+    class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-4 py-4 lg:hidden"
   >
     <nav class="flex flex-col gap-3">
       {

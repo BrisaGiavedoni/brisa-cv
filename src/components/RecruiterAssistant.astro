@@ -95,7 +95,13 @@ const quickPrompts = [
       if (!q) return;
 
       const matches = knowledge.filter((item) =>
-        item.keywords.some((kw) => q.includes(normalize(kw)))
+        item.keywords.some((kw) => {
+          const normKw = normalize(kw);
+          if (normKw.length <= 3) {
+            return new RegExp(`\\b${normKw}\\b`, 'i').test(q);
+          }
+          return q.includes(normKw);
+        })
       );
 
       output.classList.remove('hidden');
