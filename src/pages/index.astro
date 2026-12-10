@@ -20,10 +20,10 @@ const tabs = [
 ---
 
 <Layout>
-  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-    <div class="grid gap-6 lg:grid-cols-12">
+  <div class="mx-auto w-full max-w-7xl overflow-x-clip px-3.5 py-5 sm:px-6 lg:py-8">
+    <div class="grid gap-5 lg:grid-cols-12 lg:gap-6">
       <!-- Left Sticky Identity Rail -->
-      <div class="lg:col-span-4 xl:col-span-3">
+      <div class="min-w-0 lg:col-span-4 xl:col-span-3">
         <ProfileRail />
       </div>
 
@@ -32,7 +32,7 @@ const tabs = [
         <!-- Workspace Segmented Tab Bar -->
         <nav
           aria-label="Vistas del CV"
-          class="no-print bento-card sticky top-4 z-30 flex items-center gap-1.5 overflow-x-auto rounded-2xl p-2"
+          class="no-print bento-card sticky top-2 z-30 flex flex-wrap items-center gap-1.5 rounded-2xl bg-[var(--bg-surface-strong)]/95 p-2 backdrop-blur-xl sm:top-4"
         >
           {
             tabs.map((tab, idx) => (
@@ -41,7 +41,7 @@ const tabs = [
                 role="tab"
                 data-tab-btn={tab.id}
                 aria-selected={idx === 0 ? 'true' : 'false'}
-                class="tab-btn shrink-0 cursor-pointer rounded-xl border border-transparent px-3.5 py-2 text-xs font-bold text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                class="tab-btn cursor-pointer rounded-xl border border-transparent px-3 py-1.5 text-[11px] font-bold text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] sm:px-3.5 sm:py-2 sm:text-xs"
               >
                 {tab.label}
               </button>
