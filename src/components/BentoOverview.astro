@@ -25,7 +25,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
 <div class="space-y-5">
   <!-- Row 1: Asymmetric Bento Hero + Live Violet GitHub Pulse -->
   <div class="grid gap-5 xl:grid-cols-12">
-    <div class="bento-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 xl:col-span-8">
+    <div class="bento-card bento-animate relative overflow-hidden rounded-[28px] p-6 sm:p-8 xl:col-span-8">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-fuchsia-500/15 blur-3xl"
@@ -41,6 +41,19 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
       <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
         {profile.hero.description}
       </p>
+
+      <!-- 3 Plain-Language "Why Hire Me" Reasons for Non-Tech Readers -->
+      <div class="mt-6 grid gap-3 sm:grid-cols-3">
+        {
+          profile.hero.whyReasons.map((reason) => (
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 transition hover:border-violet-400/50">
+              <span class="font-mono text-[10px] font-bold text-[var(--accent-pink)]">{reason.num}</span>
+              <h3 class="mt-1 text-xs font-extrabold text-[var(--text-primary)]">{reason.title}</h3>
+              <p class="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">{reason.text}</p>
+            </div>
+          ))
+        }
+      </div>
 
       <div class="no-print mt-6 flex flex-wrap items-center gap-3">
         <button
@@ -68,7 +81,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
     </div>
 
     <!-- Live Violet GitHub Activity Widget -->
-    <div class="bento-card flex flex-col justify-between rounded-[28px] p-6 xl:col-span-4">
+    <div class="bento-card bento-animate bento-delay-1 flex flex-col justify-between rounded-[28px] p-6 xl:col-span-4">
       <div>
         <div class="mb-3 flex items-center justify-between">
           <span class="font-mono text-[11px] font-bold tracking-wider text-[var(--accent-bright)]">

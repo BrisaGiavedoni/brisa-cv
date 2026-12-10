@@ -61,13 +61,30 @@ export const profile = {
   githubUrl: 'https://github.com/BrisaGiavedoni',
 
   hero: {
-    eyebrow: 'FULL STACK WORKSPACE · ACTUALIZADO A DIARIO',
-    headlineStart: 'Código ',
-    headlineAccent: 'Backend sólido',
-    headlineMid: ' e interfaces con ',
-    headlineEnd: 'identidad visual.',
+    eyebrow: '¿POR QUÉ SUMARME A TU EQUIPO?',
+    headlineStart: 'Creo páginas y sistemas web que ',
+    headlineAccent: 'funcionan bien',
+    headlineMid: ' y son fáciles de usar para ',
+    headlineEnd: 'personas reales.',
     description:
-      'Soy Brisa, desarrolladora Full Stack Junior especializada en JavaScript (Node.js, Express, PostgreSQL y React.js). Participé como Backend Developer en la simulación laboral de Talently Lab (SkillUp Campus) y colaboro en proyectos reales como Unlimited, uniendo arquitectura de APIs con sensibilidad UX/UI.',
+      'Sin jerga innecesaria: me encargo tanto de lo que el usuario ve y toca como de la lógica interna que hace que todo ande seguro y sin fallas. Ya trabajé en equipos reales cumpliendo entregas, traigo experiencia en diseño y atención a clientes, y aprendo todos los días.',
+    whyReasons: [
+      {
+        num: '01',
+        title: 'Experiencia en equipos reales',
+        text: 'No es solo teoría: trabajé con 9 personas (diseño, datos, producto y programación) construyendo una plataforma educativa real.',
+      },
+      {
+        num: '02',
+        title: 'Técnica + ojo de diseño',
+        text: 'Combino programación con experiencia previa en diseño gráfico y trato con clientes, para lograr productos prolijos y claros.',
+      },
+      {
+        num: '03',
+        title: 'Constancia comprobable',
+        text: 'Actualizo mis avances y aprendizajes todos los días en GitHub, demostrando compromiso real y aprendizaje rápido.',
+      },
+    ],
   },
 
   talentlySpotlight: {
