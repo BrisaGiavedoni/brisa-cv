@@ -1,0 +1,143 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div class="space-y-5">
+  <div class="bento-card flex flex-wrap items-center justify-between gap-4 rounded-[26px] p-5 sm:p-6">
+    <div>
+      <span class="chip-fuchsia mb-2">PORTFOLIO TÉCNICO</span>
+      <h2 class="text-2xl font-extrabold text-[var(--text-primary)]">
+        Proyectos reales, simulaciones y colaboraciones
+      </h2>
+    </div>
+
+    <div class="no-print flex flex-wrap gap-2" id="project-filters">
+      {
+        [
+          { key: 'all', label: 'Todos (6)' },
+          { key: 'backend', label: 'Backend & ERP' },
+          { key: 'frontend', label: 'Frontend' },
+          { key: 'collab', label: 'En Equipo' },
+        ].map((f, idx) => (
+          <button
+            type="button"
+            data-proj-filter={f.key}
+            class:list={[
+              'cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition',
+              idx === 0
+                ? 'border-violet-400 bg-violet-500/20 text-[var(--accent-bright)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    {
+      profile.projects.map((project) => {
+        const lower = `${project.category} ${project.stack.join(' ')}`.toLowerCase();
+        const buckets = ['all'];
+        if (lower.includes('backend') || lower.includes('node') || lower.includes('odoo') || lower.includes('python')) {
+          buckets.push('backend');
+        }
+        if (lower.includes('frontend') || lower.includes('react') || lower.includes('landing')) {
+          buckets.push('frontend');
+        }
+        if (lower.includes('talently') || lower.includes('colaborativo') || lower.includes('equipo')) {
+          buckets.push('collab');
+        }
+
+        return (
+          <article
+            data-proj-buckets={buckets.join(',')}
+            class:list={[
+              'bento-card bento-card-interactive flex flex-col justify-between rounded-[26px] p-6',
+              project.featured && 'border-violet-400/40',
+            ]}
+          >
+            <div>
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span class={project.featured ? 'chip-fuchsia' : 'chip-violet'}>
+                  {project.category}
+                </span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">{project.status}</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-[var(--text-primary)]">{project.name}</h3>
+              <p class="mt-1 font-mono text-xs text-[var(--accent-bright)]">{project.roleBadge}</p>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {project.description}
+              </p>
+
+              {project.note && (
+                <p class="mt-2.5 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 px-3 py-2 font-mono text-[11px] text-[var(--accent-pink)]">
+                  🔒 {project.note}
+                </p>
+              )}
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {project.stack.map((tech) => (
+                  <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="no-print mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-[var(--accent-pink)] hover:underline"
+                >
+                  Ver en producción →
+                </a>
+              )}
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold text-[var(--accent-bright)] hover:underline"
+              >
+                Repositorio GitHub ↗
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll('[data-proj-filter]');
+    const cards = document.querySelectorAll('[data-proj-buckets]');
+    if (!btns.length || !cards.length) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-proj-filter') || 'all';
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-violet-400', active);
+          b.classList.toggle('bg-violet-500/20', active);
+          b.classList.toggle('text-[var(--accent-bright)]', active);
+          b.classList.toggle('border-[var(--border-subtle)]', !active);
+          b.classList.toggle('bg-[var(--bg-elevated)]', !active);
+          b.classList.toggle('text-[var(--text-muted)]', !active);
+        });
+        cards.forEach((c) => {
+          const list = (c.getAttribute('data-proj-buckets') || '').split(',');
+          c.classList.toggle('hidden', !list.includes(key));
+        });
+      });
+    });
+  })();
+</script>

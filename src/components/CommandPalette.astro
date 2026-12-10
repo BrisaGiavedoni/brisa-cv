@@ -1,0 +1,187 @@
+---
+import { profile } from '../data/profile';
+
+const suggestedChips = [
+  'Talently Lab',
+  'Unlimited',
+  'PostgreSQL & Node',
+  'React & Frontend',
+  'Odoo 18',
+  'Disponibilidad',
+];
+---
+
+<div
+  id="command-palette"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="palette-title"
+  class="no-print fixed inset-0 z-50 hidden items-start justify-center bg-black/65 px-4 pt-20 backdrop-blur-md"
+>
+  <div class="bento-card w-full max-w-xl overflow-hidden rounded-3xl border-violet-400/40 shadow-[0_24px_80px_rgba(124,58,237,0.4)]">
+    <div class="flex items-center gap-3 border-b border-[var(--border-subtle)] px-5 py-4">
+      <svg class="h-4 w-4 shrink-0 text-[var(--accent-bright)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <label id="palette-title" for="palette-input" class="sr-only">
+        Buscar en el CV de Brisa
+      </label>
+      <input
+        id="palette-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Preguntá sobre Talently, Unlimited, Node, React, disponibilidad..."
+        class="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+      />
+      <button
+        type="button"
+        data-close-palette
+        class="cursor-pointer rounded-lg border border-[var(--border-subtle)] px-2 py-1 font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div class="p-5">
+      <div class="mb-3 flex flex-wrap gap-1.5">
+        {
+          suggestedChips.map((chip) => (
+            <button
+              type="button"
+              data-palette-chip={chip}
+              class="cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-violet-400 hover:text-[var(--accent-bright)]"
+            >
+              {chip}
+            </button>
+          ))
+        }
+      </div>
+
+      <div
+        id="palette-result"
+        class="rounded-2xl border border-violet-400/30 bg-[var(--bg-elevated)] p-4"
+        aria-live="polite"
+      >
+        <div class="mb-1 flex items-center justify-between font-mono text-[11px]">
+          <span id="palette-res-title" class="font-bold text-[var(--accent-pink)]">
+            EXPLORADOR INSTANTÁNEO
+          </span>
+          <span class="text-[var(--text-muted)]">brisa.dev</span>
+        </div>
+        <p id="palette-res-body" class="text-sm leading-relaxed text-[var(--text-primary)]">
+          Escribí cualquier tecnología o proyecto (ej. Talently, Unlimited, PostgreSQL, React) para ver el resumen exacto del perfil de Brisa.
+        </p>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
+        <span>Saltar a vista:</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-jump-tab="resumen" class="cursor-pointer hover:text-[var(--accent-bright)]">Resumen</button>
+          <button type="button" data-jump-tab="proyectos" class="cursor-pointer hover:text-[var(--accent-bright)]">Proyectos</button>
+          <button type="button" data-jump-tab="experiencia" class="cursor-pointer hover:text-[var(--accent-bright)]">Experiencia</button>
+          <button type="button" data-jump-tab="devlog" class="cursor-pointer hover:text-[var(--accent-bright)]">DevLog</button>
+          <button type="button" data-jump-tab="stack" class="cursor-pointer hover:text-[var(--accent-bright)]">Stack</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ knowledge: profile.assistantKnowledge }}>
+  (() => {
+    const modal = document.getElementById('command-palette');
+    const input = document.getElementById('palette-input');
+    const resTitle = document.getElementById('palette-res-title');
+    const resBody = document.getElementById('palette-res-body');
+    if (!modal || !input || !resTitle || !resBody) return;
+
+    const normalize = (str) =>
+      str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const openModal = () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 20);
+    };
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    const runSearch = (raw) => {
+      const q = normalize(raw.trim());
+      if (!q) {
+        resTitle.textContent = 'EXPLORADOR INSTANTÁNEO';
+        resBody.textContent =
+          'Escribí cualquier tecnología o proyecto (ej. Talently, Unlimited, PostgreSQL, React) para ver el resumen exacto del perfil de Brisa.';
+        return;
+      }
+
+      const matches = knowledge.filter((item) =>
+        item.keywords.some((kw) => {
+          const normKw = normalize(kw);
+          if (normKw.length <= 3) {
+            return new RegExp(`\\b${normKw}\\b`, 'i').test(q);
+          }
+          return q.includes(normKw);
+        })
+      );
+
+      if (matches.length > 0) {
+        resTitle.textContent = matches.map((m) => m.title).join(' · ');
+        resBody.textContent = matches.map((m) => m.response).join(' ');
+      } else {
+        resTitle.textContent = 'PERFIL GENERAL · BRISA GIAVEDONI';
+        resBody.textContent =
+          'Desarrolladora Full Stack Junior (Node.js, Express, PostgreSQL, React.js). Participó en el equipo Backend de Talently Lab (SkillUp Campus) y colabora en Unlimited. Disponible en Rosario o remoto.';
+      }
+    };
+
+    document.querySelectorAll('[data-open-palette]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+
+    document.querySelectorAll('[data-close-palette]').forEach((btn) => {
+      btn.addEventListener('click', closeModal);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) openModal();
+        else closeModal();
+      } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    input.addEventListener('input', () => runSearch(input.value));
+
+    document.querySelectorAll('[data-palette-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-palette-chip') || '';
+        input.value = val;
+        runSearch(val);
+      });
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-jump-tab');
+        closeModal();
+        if (target && typeof window.__selectBentoTab === 'function') {
+          window.__selectBentoTab(target);
+        }
+      });
+    });
+  })();
+</script>

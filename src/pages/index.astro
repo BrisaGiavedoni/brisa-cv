@@ -1,28 +1,122 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import DevLogTerminal from '../components/DevLogTerminal.astro';
-import Timeline from '../components/Timeline.astro';
-import Projects from '../components/Projects.astro';
-import RecruiterAssistant from '../components/RecruiterAssistant.astro';
-import StackAbout from '../components/StackAbout.astro';
-import Education from '../components/Education.astro';
-import Faq from '../components/Faq.astro';
-import ContactFooter from '../components/ContactFooter.astro';
+import ProfileRail from '../components/ProfileRail.astro';
+import BentoOverview from '../components/BentoOverview.astro';
+import BentoProjects from '../components/BentoProjects.astro';
+import BentoExperience from '../components/BentoExperience.astro';
+import BentoDevLog from '../components/BentoDevLog.astro';
+import BentoStackEdu from '../components/BentoStackEdu.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { profile } from '../data/profile';
+
+const tabs = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'experiencia', label: 'Experiencia & Talently' },
+  { id: 'devlog', label: 'DevLog Diario' },
+  { id: 'stack', label: 'Stack & Formación' },
+  { id: 'todo', label: 'Ver Todo' },
+];
 ---
 
 <Layout>
-  <Navbar />
-  <main>
-    <Hero />
-    <DevLogTerminal />
-    <Timeline />
-    <Projects />
-    <RecruiterAssistant />
-    <StackAbout />
-    <Education />
-    <Faq />
-  </main>
-  <ContactFooter />
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Left Sticky Identity Rail -->
+      <div class="lg:col-span-4 xl:col-span-3">
+        <ProfileRail />
+      </div>
+
+      <!-- Right Interactive Bento Workspace -->
+      <main class="min-w-0 space-y-5 lg:col-span-8 xl:col-span-9">
+        <!-- Workspace Segmented Tab Bar -->
+        <nav
+          aria-label="Vistas del CV"
+          class="no-print bento-card sticky top-4 z-30 flex items-center gap-1.5 overflow-x-auto rounded-2xl p-2"
+        >
+          {
+            tabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-tab-btn={tab.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class="tab-btn shrink-0 cursor-pointer rounded-xl border border-transparent px-3.5 py-2 text-xs font-bold text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              >
+                {tab.label}
+              </button>
+            ))
+          }
+        </nav>
+
+        <!-- Panels -->
+        <section data-tab-panel="resumen">
+          <BentoOverview />
+        </section>
+
+        <section data-tab-panel="proyectos" class="hidden">
+          <BentoProjects />
+        </section>
+
+        <section data-tab-panel="experiencia" class="hidden">
+          <BentoExperience />
+        </section>
+
+        <section data-tab-panel="devlog" class="hidden">
+          <BentoDevLog />
+        </section>
+
+        <section data-tab-panel="stack" class="hidden">
+          <BentoStackEdu />
+        </section>
+
+        <!-- Slim Footer -->
+        <footer class="bento-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 font-mono text-[11px] text-[var(--text-muted)]">
+          <span>© {new Date().getFullYear()} {profile.fullName} · CV Dinámico en Astro</span>
+          <span>Cloudflare Pages / Vercel · Updates diarios en GitHub</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette -->
+  <CommandPalette />
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('[data-tab-btn]');
+      const panels = document.querySelectorAll('[data-tab-panel]');
+
+      const selectTab = (tabId) => {
+        buttons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-tab-btn') === tabId;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        panels.forEach((panel) => {
+          const panelId = panel.getAttribute('data-tab-panel');
+          const show = tabId === 'todo' || panelId === tabId;
+          panel.classList.toggle('hidden', !show);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.__selectBentoTab = selectTab;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-tab-btn');
+          if (id) selectTab(id);
+        });
+      });
+
+      document.querySelectorAll('[data-switch-tab]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const target = trigger.getAttribute('data-switch-tab');
+          if (target) selectTab(target);
+        });
+      });
+    })();
+  </script>
 </Layout>

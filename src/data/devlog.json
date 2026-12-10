@@ -1,26 +1,26 @@
 [
   {
-    "id": "2026-12-10-lanzamiento-cv",
+    "id": "2026-12-10-bento-violeta-cv",
     "date": "2026-12-10",
     "type": "proyecto",
-    "title": "Lanzamiento de mi CV Dinámico en Astro + Tailwind",
-    "summary": "Diseñé y armé mi portfolio dinámico con modo oscuro/claro, grilla técnica, explorador interactivo para recruiters y flujo automatizado de updates diarios en GitHub.",
-    "tags": ["Astro", "Tailwind", "GitHub Actions", "Cloudflare Pages"]
+    "title": "Rediseño Bento Workspace violeta + integración Talently & Unlimited",
+    "summary": "Lancé mi CV dinámico con estética violeta, navegación por pestañas interactivas, buscador Ctrl+K para recruiters y flujo de updates diarios automáticos en GitHub.",
+    "tags": ["Astro", "Tailwind", "Bento UX", "GitHub Actions"]
   },
   {
-    "id": "2026-12-09-repaso-react",
-    "date": "2026-12-09",
+    "id": "2026-11-12-skillup-produccion",
+    "date": "2026-11-12",
+    "type": "proyecto",
+    "title": "SkillUp Campus (Talently Lab): API en producción y emails de bienvenida",
+    "summary": "Cerré el code freeze estabilizando manejo de errores, CORS, correos de onboarding con Nodemailer y documentación de la API pública en Render.",
+    "tags": ["Node.js", "Express", "Nodemailer", "Render"]
+  },
+  {
+    "id": "2026-10-28-skillup-auth-metricas",
+    "date": "2026-10-28",
     "type": "codigo",
-    "title": "Refuerzo de hooks personalizados y consumo de APIs REST",
-    "summary": "Practiqué manejo de estados de carga, error y paginación limpia en componentes React reutilizables.",
-    "tags": ["React.js", "REST API", "Clean Code"]
-  },
-  {
-    "id": "2026-12-08-node-express",
-    "date": "2026-12-08",
-    "type": "aprendizaje",
-    "title": "Buenas prácticas de middlewares y validación en Express",
-    "summary": "Documenté patrones de manejo centralizado de errores y estructura modular de rutas para proyectos Node.js.",
-    "tags": ["Node.js", "Express", "Backend"]
+    "title": "Seguridad de autenticación JWT y métricas para dashboard admin",
+    "summary": "Mergeé los PRs de validación y seguridad de auth (JWT, bcrypt, rate limiting) junto con el endpoint de métricas resumidas en PostgreSQL/Sequelize.",
+    "tags": ["PostgreSQL", "Sequelize", "JWT", "Security"]
   }
 ]

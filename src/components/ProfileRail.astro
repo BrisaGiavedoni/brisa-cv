@@ -1,0 +1,191 @@
+---
+import { profile } from '../data/profile';
+import githubPulse from '../data/github-pulse.json';
+import devlog from '../data/devlog.json';
+
+const lastSync = githubPulse.lastSyncedAt
+  ? new Date(githubPulse.lastSyncedAt).toLocaleDateString('es-AR', {
+      day: '2-digit',
+      month: 'short',
+    })
+  : 'Hoy';
+---
+
+<aside class="lg:sticky lg:top-6 lg:self-start">
+  <div class="bento-card rounded-[28px] p-5 sm:p-6">
+    <!-- Top Brand & Theme Bar -->
+    <div class="no-print mb-5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-500 font-mono text-xs font-extrabold text-white shadow-[0_6px_18px_rgba(168,85,247,0.5)]"
+        >
+          BG
+        </span>
+        <span class="font-mono text-xs font-bold tracking-wider text-[var(--text-primary)]">
+          {profile.brandHandle}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Alternar tema violeta oscuro o lavanda claro"
+        class="btn-soft inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold"
+      >
+        <svg class="h-3.5 w-3.5 text-[var(--accent-bright)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span data-theme-label>Modo Claro</span>
+      </button>
+    </div>
+
+    <!-- Squircle Portrait + Identity -->
+    <div class="flex items-center gap-4 lg:flex-col lg:items-start">
+      <div class="relative shrink-0">
+        <div
+          class="h-20 w-20 overflow-hidden rounded-3xl border-2 border-violet-400/50 bg-violet-950/60 shadow-[0_12px_30px_-8px_rgba(168,85,247,0.55)] lg:h-24 lg:w-24"
+        >
+          <img
+            src={profile.avatarUrl}
+            alt={`Foto de ${profile.fullName}`}
+            class="h-full w-full object-cover"
+            loading="eager"
+          />
+        </div>
+        <span
+          title="Disponible para nuevos desafíos"
+          class="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--bg-canvas)] bg-emerald-400"
+        >
+          <span class="h-2 w-2 animate-ping rounded-full bg-white/80"></span>
+        </span>
+      </div>
+
+      <div>
+        <span class="chip-violet mb-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          {profile.availability}
+        </span>
+        <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          {profile.fullName}
+        </h1>
+        <p class="mt-0.5 text-sm font-semibold text-[var(--accent-bright)]">{profile.role}</p>
+        <p class="mt-1 font-mono text-[11px] text-[var(--text-muted)]">{profile.location}</p>
+      </div>
+    </div>
+
+    <!-- Command Palette Trigger (Ctrl+K) -->
+    <button
+      type="button"
+      data-open-palette
+      class="no-print mt-5 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-left text-xs text-[var(--text-muted)] transition hover:border-[var(--accent-bright)] hover:text-[var(--text-primary)]"
+    >
+      <span class="flex items-center gap-2">
+        <svg class="h-3.5 w-3.5 text-[var(--accent-bright)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Preguntar o buscar en el CV...</span>
+      </span>
+      <kbd class="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--accent-bright)]">
+        Ctrl K
+      </kbd>
+    </button>
+
+    <!-- Compact Metrics Strip -->
+    <div class="mt-5 grid grid-cols-3 gap-2">
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-center">
+        <div class="font-mono text-lg font-extrabold text-[var(--accent-bright)]">
+          {githubPulse.publicRepos}+
+        </div>
+        <div class="text-[10px] text-[var(--text-muted)]">Repos</div>
+      </div>
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-center">
+        <div class="font-mono text-lg font-extrabold text-[var(--accent-pink)]">
+          {devlog.length}
+        </div>
+        <div class="text-[10px] text-[var(--text-muted)]">DevLogs</div>
+      </div>
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-center">
+        <div class="font-mono text-sm font-extrabold text-[var(--text-primary)] leading-7">
+          {lastSync}
+        </div>
+        <div class="text-[10px] text-[var(--text-muted)]">Sync GH</div>
+      </div>
+    </div>
+
+    <!-- Primary Contact Actions -->
+    <div class="no-print mt-5 space-y-2.5">
+      <a
+        href={profile.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-violet flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm"
+      >
+        <span>Hablemos por WhatsApp</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          id="rail-copy-email"
+          data-email={profile.email}
+          class="btn-soft cursor-pointer rounded-xl px-3 py-2 font-mono text-[11px] font-semibold"
+        >
+          Copiar Email
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="btn-soft cursor-pointer rounded-xl px-3 py-2 font-mono text-[11px] font-semibold"
+        >
+          Guardar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Direct Links Dock -->
+    <div class="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs">
+      <a
+        href={profile.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--text-secondary)] transition hover:text-[var(--accent-bright)]"
+      >
+        GitHub ↗
+      </a>
+      <a
+        href={profile.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--text-secondary)] transition hover:text-[var(--accent-pink)]"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={`mailto:${profile.email}`}
+        class="text-[var(--text-secondary)] transition hover:text-[var(--accent-bright)]"
+      >
+        Email ↗
+      </a>
+    </div>
+  </div>
+</aside>
+
+<script define:vars={{ emailTarget: profile.email }}>
+  (() => {
+    const btn = document.getElementById('rail-copy-email');
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailTarget);
+        const old = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => {
+          btn.textContent = old;
+        }, 1800);
+      } catch {}
+    });
+  })();
+</script>

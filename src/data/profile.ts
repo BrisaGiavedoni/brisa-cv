@@ -1,23 +1,28 @@
 export interface ExperienceItem {
-  step: string;
+  id: string;
+  badge: string;
   role: string;
   company: string;
   period: string;
-  location?: string;
+  type: 'tech' | 'work';
   summary: string;
   highlights: string[];
   tags: string[];
+  repoUrl?: string;
+  liveUrl?: string;
 }
 
 export interface ProjectItem {
   name: string;
   category: string;
+  roleBadge: string;
   status: string;
+  featured?: boolean;
   description: string;
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
-  accent: 'amber' | 'cyan';
+  note?: string;
 }
 
 export interface EducationItem {
@@ -38,21 +43,15 @@ export interface StackCategory {
   items: string[];
 }
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
 export const profile = {
   fullName: 'Brisa Naiara Giavedoni',
   shortName: 'Brisa Giavedoni',
-  brandHandle: 'BRISA.DEV',
+  brandHandle: 'brisa.dev',
   role: 'Desarrolladora Full Stack Junior',
-  subtitle: 'React.js · Node.js · Express · APIs REST',
+  subtitle: 'React.js · Node.js · Express · PostgreSQL',
   location: 'Rosario, Santa Fe, Argentina',
-  availability: 'DISPONIBLE PARA MI PRIMERA OPORTUNIDAD IT · REMOTO / HÍBRIDO',
+  availability: 'Disponible · Remoto / Híbrido',
   githubUsername: 'BrisaGiavedoni',
-  // Cambia esta URL por '/avatar.jpg' si luego agregas una foto local en /public/avatar.jpg
   avatarUrl: 'https://avatars.githubusercontent.com/u/211418039?v=4',
   email: 'giavedonibrisa@gmail.com',
   phoneDisplay: '+54 9 341 313-0778',
@@ -62,25 +61,39 @@ export const profile = {
   githubUrl: 'https://github.com/BrisaGiavedoni',
 
   hero: {
-    headlineStart: 'Construyo interfaces ',
-    headlineAmber: 'claras',
-    headlineMid: ' y APIs listas para ',
-    headlineCyan: 'escalar.',
+    eyebrow: 'FULL STACK WORKSPACE · ACTUALIZADO A DIARIO',
+    headlineStart: 'Código ',
+    headlineAccent: 'Backend sólido',
+    headlineMid: ' e interfaces con ',
+    headlineEnd: 'identidad visual.',
     description:
-      'Soy Brisa, desarrolladora Full Stack Junior con base sólida en el ecosistema JavaScript (React.js, Node.js y Express). Combino lógica de código con ojo de diseño para crear experiencias responsivas, limpias y centradas en el usuario.',
-    trustStrip: 'React.js · Node.js · Express · GitHub activo a diario · Rosario, AR',
-    kpis: [
-      { value: '17+', label: 'Repos en GitHub' },
-      { value: '2', label: 'Formaciones Tech' },
-      { value: '100%', label: 'Foco UX + Código' },
+      'Soy Brisa, desarrolladora Full Stack Junior especializada en JavaScript (Node.js, Express, PostgreSQL y React.js). Participé como Backend Developer en la simulación laboral de Talently Lab (SkillUp Campus) y colaboro en proyectos reales como Unlimited, uniendo arquitectura de APIs con sensibilidad UX/UI.',
+  },
+
+  talentlySpotlight: {
+    org: 'Talently Lab · Simulación Laboral Tech',
+    project: 'SkillUp Campus (EdTech MVP)',
+    role: 'Desarrolladora Backend (Node.js)',
+    period: 'Sep 2026 – Nov 2026',
+    team: 'Equipo ágil de 9 integrantes (PM, Backend, Frontend, UX/UI, Data, QA & Marketing)',
+    summary:
+      'Construcción de una plataforma EdTech integral para centralizar cursos, inscripciones y panel administrador. Lideré mejoras clave de seguridad, validación y producción en la API REST.',
+    prs: [
+      'Validación y sanitización estricta de endpoints con express-validator',
+      'Seguridad en autenticación (JWT, bcryptjs y express-rate-limit)',
+      'Endpoints de métricas resumidas para el dashboard administrador',
+      'Envío automático de correo de bienvenida en registro con Nodemailer',
+      'Estabilización de errores, logs, CORS y despliegue público en Render',
     ],
+    repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
+    apiUrl: 'https://skillup-campus-api.onrender.com/health',
   },
 
   about: {
     paragraphs: [
-      'Me formé de manera intensiva en Desarrollo Web Full Stack (Cuatro Vientos) y Desarrollo Frontend (ADA ITW), construyendo proyectos reales con React, JavaScript moderno, Node.js, Express y consumo de APIs REST.',
-      'Además de programar, traigo experiencia concreta en diseño gráfico digital, gestión de CRM en back office y trato directo con clientes. Eso me ayuda a entender rápido el negocio, cuidar el detalle visual y trabajar con orden y autonomía.',
-      'Hoy busco mi primera oportunidad laboral en desarrollo para aportar energía, código limpio y aprender todos los días dentro de un equipo colaborativo.',
+      'Me formé en Desarrollo Web Full Stack (Cuatro Vientos) y Desarrollo Frontend (ADA ITW), y llevé esos conocimientos a entornos colaborativos reales como la simulación de Talently Lab y el proyecto Unlimited.',
+      'En backend disfruto diseñar APIs claras, seguras y bien validadas con Node.js, Express y PostgreSQL/Sequelize; en frontend sumo mi experiencia previa en diseño gráfico digital para cuidar la claridad visual y la experiencia responsiva.',
+      'Busco mi primera oportunidad laboral formal en desarrollo donde aportar proactividad, código prolijo y aprendizaje diario constante.',
     ],
     languages: [
       { name: 'Español', level: 'Nativo' },
@@ -90,115 +103,178 @@ export const profile = {
 
   experience: [
     {
-      step: '01',
+      id: 'talently',
+      badge: 'SIMULACIÓN TECH',
+      role: 'Desarrolladora Backend (Node.js)',
+      company: 'Talently Lab · SkillUp Campus',
+      period: 'Sep 2026 – Nov 2026',
+      type: 'tech',
+      summary:
+        'Participación en simulación de proyecto real dentro de un equipo multidisciplinario de 9 personas bajo metodología ágil, desarrollando la API REST de la plataforma EdTech SkillUp Campus.',
+      highlights: [
+        'Implementé validación y sanitización de entradas de la API (express-validator) y fortalecí la seguridad de autenticación con JWT, bcryptjs y rate limiting.',
+        'Desarrollé el endpoint de métricas para el dashboard administrativo e integré correos automáticos de bienvenida al registrarse con Nodemailer.',
+        'Estabilicé el manejo centralizado de errores, logs y configuración CORS para el despliegue en producción en Render, gestionando entregas mediante Pull Requests en GitHub.',
+      ],
+      tags: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'JWT', 'Nodemailer', 'Render'],
+      repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
+      liveUrl: 'https://skillup-campus-api.onrender.com/health',
+    },
+    {
+      id: 'unlimited',
+      badge: 'PROYECTO COLABORATIVO',
+      role: 'Colaboradora Full Stack',
+      company: 'Proyecto Unlimited',
+      period: '2026',
+      type: 'tech',
+      summary:
+        'Participación colaborativa en el desarrollo del proyecto Unlimited (repositorio privado en GitHub), aplicando trabajo con ramas, Pull Requests e integración Full Stack.',
+      highlights: [
+        'Colaboración activa en equipo con control de versiones en Git y GitHub sobre repositorio privado.',
+        'Aplicación de buenas prácticas de desarrollo web moderno y arquitectura escalable.',
+      ],
+      tags: ['Colaboración Git', 'Full Stack', 'JavaScript', 'Repositorio Privado'],
+      repoUrl: 'https://github.com/jletelier1/Unlimited',
+    },
+    {
+      id: 'encanto',
+      badge: 'DISEÑO DIGITAL',
       role: 'Diseñadora Gráfica Digital',
       company: 'Imprenta Digital Encanto',
       period: 'Feb 2026 – Abr 2026',
+      type: 'work',
       summary:
-        'Diseño de piezas digitales personalizadas y atención directa a clientes con foco en calidad técnica.',
+        'Diseño de piezas digitales personalizadas, preparación técnica de archivos y trato directo con clientes.',
       highlights: [
-        'Gestioné y diseñé pedidos digitales personalizados asegurando la correcta preparación técnica de archivos para impresión.',
-        'Utilicé Adobe Illustrator y Canva de forma profesional para producir piezas gráficas con entregas en tiempo y forma.',
+        'Gestioné y diseñé pedidos personalizados asegurando la correcta preparación técnica de archivos para impresión.',
+        'Uso profesional de Adobe Illustrator y Canva con foco en estética, jerarquía visual y tiempos de entrega.',
       ],
-      tags: ['Adobe Illustrator', 'Canva', 'Atención al cliente', 'Detalle visual'],
+      tags: ['Adobe Illustrator', 'Canva', 'Atención al cliente', 'Criterio UX/UI'],
     },
     {
-      step: '02',
+      id: 'emprendimiento',
+      badge: 'AUTÓNOMO',
       role: 'Emprendimiento Independiente',
       company: 'Trabajo autónomo',
       period: '2022 – 2023',
+      type: 'work',
       summary:
-        'Gestión integral de negocio propio, combinando organización operativa, finanzas y vínculo con clientes.',
+        'Administración integral de negocio propio: agenda, finanzas y seguimiento de clientes.',
       highlights: [
-        'Administré de forma autónoma la agenda comercial, el control de finanzas y la atención personalizada de clientes.',
-        'Desarrollé hábitos sólidos de planificación, resolución de problemas y cumplimiento de plazos.',
+        'Organicé de forma autónoma presupuestos, entregas, finanzas y relación directa con clientes.',
       ],
-      tags: ['Autonomía', 'Gestión', 'Resolución de problemas', 'Planificación'],
+      tags: ['Autonomía', 'Gestión', 'Resolución de problemas'],
     },
     {
-      step: '03',
+      id: 'previ',
+      badge: 'BACK OFFICE',
       role: 'Auxiliar de Back Office',
       company: 'Previ S.R.L.',
       period: '2020 – 2021',
+      type: 'work',
       summary:
-        'Operación administrativa, integridad de bases de datos en CRM y elaboración de reportes periódicos.',
+        'Administración de datos en sistema CRM, reportes en Excel y soporte administrativo.',
       highlights: [
-        'Administré y actualicé datos en sistema CRM garantizando la integridad y trazabilidad de la información.',
-        'Elaboré reportes periódicos en Microsoft Excel y brindé soporte administrativo continuo al equipo.',
+        'Garanticé la integridad y actualización continua de registros en CRM.',
+        'Elaboré reportes periódicos en Microsoft Excel y brindé soporte operativo al equipo.',
       ],
-      tags: ['CRM', 'Microsoft Excel', 'Integridad de datos', 'Soporte'],
+      tags: ['CRM', 'Microsoft Excel', 'Integridad de datos'],
     },
   ] satisfies ExperienceItem[],
 
   projects: [
     {
+      name: 'SkillUp Campus · API & Plataforma EdTech',
+      category: 'TALENTLY LAB · BACKEND',
+      roleBadge: 'Backend Dev (Node.js)',
+      status: 'API en Producción (Render)',
+      featured: true,
+      description:
+        'MVP EdTech desarrollado en equipo de 9 personas en Talently Lab. Aporté autenticación segura (JWT + bcrypt), validación/sanitización de API, métricas de dashboard admin, emails con Nodemailer y estabilización CORS en Render.',
+      stack: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'JWT', 'Nodemailer'],
+      repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
+      liveUrl: 'https://skillup-campus-api.onrender.com/health',
+    },
+    {
+      name: 'Unlimited',
+      category: 'PROYECTO COLABORATIVO',
+      roleBadge: 'Desarrollo Web',
+      status: 'Repo Privado · Activo',
+      featured: true,
+      description:
+        'Proyecto colaborativo desarrollado en equipo junto a @jletelier1. Enfoque en construcción iterativa, integración de funcionalidades y flujo profesional en GitHub.',
+      stack: ['JavaScript', 'Full Stack', 'Git Workflow', 'Equipo'],
+      repoUrl: 'https://github.com/jletelier1/Unlimited',
+      note: 'Acceso privado en GitHub (solicitar demo o recorrido en entrevista).',
+    },
+    {
       name: 'Le Max Centro de Pilates',
-      category: 'WEB APP · PRODUCCIÓN',
+      category: 'FRONTEND · PRODUCCIÓN',
+      roleBadge: 'Frontend & UI',
       status: 'Online en Vercel',
       description:
-        'Sitio web premium y responsive con enfoque mobile-first, animaciones fluidas con Framer Motion, modo oscuro dinámico, integración de Instagram y SEO local.',
+        'Sitio web mobile-first con animaciones fluidas en Framer Motion, modo oscuro dinámico, integración de Instagram, accesibilidad y SEO local.',
       stack: ['React', 'Framer Motion', 'Dark Mode', 'SEO Local'],
       repoUrl: 'https://github.com/BrisaGiavedoni/Lemax_pilates',
       liveUrl: 'https://lemax-pilates.vercel.app',
-      accent: 'amber',
     },
     {
       name: 'ADAPets',
-      category: 'REACT · INTERFAZ',
-      status: 'Proyecto Destacado',
+      category: 'REACT · WEB APP',
+      roleBadge: 'Frontend React',
+      status: 'Destacado en GitHub',
       description:
-        'Aplicación web de adopción de mascotas enfocada en navegación clara, componentes reutilizables en React y diseño CSS 100% responsivo.',
+        'Aplicación web de adopción de mascotas construida en React con componentes reutilizables y diseño CSS 100% responsivo.',
       stack: ['React.js', 'JavaScript', 'CSS Responsivo', 'UX'],
       repoUrl: 'https://github.com/BrisaGiavedoni/ADAPets',
-      accent: 'cyan',
+    },
+    {
+      name: 'Módulo Estacionamiento · Odoo 18',
+      category: 'HACKATHON · ERP PYTHON',
+      roleBadge: 'Odoo & Python',
+      status: 'Hackathon UBIAR',
+      description:
+        'Módulo personalizado de gestión de estacionamiento desarrollado sobre Odoo 18 durante hackathon técnico.',
+      stack: ['Python', 'Odoo 18', 'ERP', 'Modelado de datos'],
+      repoUrl: 'https://github.com/BrisaGiavedoni/modulo-estacionamiento-odoo18',
     },
     {
       name: "Chulita's Page",
-      category: 'FRONTEND · PRODUCCIÓN',
+      category: 'LANDING · PRODUCCIÓN',
+      roleBadge: 'Frontend',
       status: 'Online en Vercel',
       description:
-        'Landing interactiva orientada a marca y experiencia de usuario, combinando estética visual cuidada con diseño adaptable a dispositivos móviles.',
+        'Landing web responsiva enfocada en identidad visual, navegación directa y experiencia fluida en dispositivos móviles.',
       stack: ['JavaScript', 'HTML5', 'CSS3', 'Responsive'],
       repoUrl: 'https://github.com/BrisaGiavedoni/Chulita-s-Page',
       liveUrl: 'https://chulita-s-page.vercel.app',
-      accent: 'amber',
-    },
-    {
-      name: 'TFI Backend & APIs REST',
-      category: 'NODE.JS · EXPRESS',
-      status: 'Full Stack Lab',
-      description:
-        'Trabajo Final Integrador de servidor con Node.js y Express complementado con módulos de consumo de APIs REST, manejo de estado y validaciones.',
-      stack: ['Node.js', 'Express', 'REST APIs', 'JavaScript'],
-      repoUrl: 'https://github.com/BrisaGiavedoni/TFI-Back',
-      accent: 'cyan',
     },
   ] satisfies ProjectItem[],
 
   stackMatrix: [
     {
-      label: 'FRONTEND',
-      items: ['React.js', 'JavaScript ES6+', 'HTML5 & CSS3', 'Tailwind CSS', 'Astro', 'Responsive UI'],
+      label: 'BACKEND & DATOS',
+      items: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'APIs REST', 'JWT & bcrypt'],
     },
     {
-      label: 'BACKEND & APIS',
-      items: ['Node.js', 'Express', 'APIs REST', 'JSON / Fetch', 'Arquitectura MVC'],
+      label: 'FRONTEND & UI',
+      items: ['React.js', 'JavaScript ES6+', 'HTML5 & CSS3', 'Tailwind CSS', 'Astro', 'Framer Motion'],
     },
     {
-      label: 'FLUJO & DEPLOY',
-      items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Vercel', 'Cloudflare Pages'],
+      label: 'SEGURIDAD & SERVICIOS',
+      items: ['express-validator', 'Rate Limiting', 'CORS & Logs', 'Nodemailer', 'Render / Vercel', 'Cloudflare Pages'],
     },
     {
-      label: 'ERP & IA',
-      items: ['Odoo 18', 'IA Generativa', 'Automatización', 'Prompt Engineering'],
+      label: 'FLUJO & COLABORACIÓN',
+      items: ['Git & GitHub', 'Pull Requests', 'GitHub Actions', 'Postman', 'Trello / Notion', 'Metodologías Ágiles'],
     },
     {
-      label: 'DISEÑO & PRODUCTO',
-      items: ['Adobe Illustrator', 'Canva', 'UI / UX', 'Marketing Digital'],
+      label: 'ERP, IA & DISEÑO',
+      items: ['Odoo 18 (Python)', 'IA Generativa', 'Adobe Illustrator', 'Canva', 'Figma (handoff)'],
     },
     {
-      label: 'GESTIÓN & SOFT SKILLS',
-      items: ['CRM & Excel', 'Pensamiento lógico', 'Trabajo en equipo', 'Aprendizaje autónomo'],
+      label: 'SOFT SKILLS',
+      items: ['Trabajo en equipo', 'Pensamiento lógico', 'Aprendizaje autónomo', 'Atención al detalle', 'Gestión del tiempo'],
     },
   ] satisfies StackCategory[],
 
@@ -207,13 +283,13 @@ export const profile = {
       period: '2025 – 2026',
       title: 'Desarrollo Frontend',
       institution: 'ADA ITW',
-      focus: 'React.js, consumo de APIs REST, maquetado avanzado, accesibilidad y buenas prácticas.',
+      focus: 'React.js, consumo de APIs REST, diseño responsivo, accesibilidad y proyectos integradores.',
     },
     {
       period: '2024 – 2025',
       title: 'Desarrollo Web Full Stack',
       institution: 'Cuatro Vientos',
-      focus: 'Fundamentos web, JavaScript, Node.js, Express, lógica de servidor y proyectos integradores.',
+      focus: 'JavaScript, Node.js, Express, bases de datos, arquitectura web y trabajo final integrador.',
     },
     {
       period: 'Egresada 2017',
@@ -224,73 +300,49 @@ export const profile = {
   ] satisfies EducationItem[],
 
   certifications: [
+    { title: 'Simulación Laboral Backend (SkillUp Campus)', issuer: 'Talently Lab', year: '2026' },
     { title: 'Bootcamp Odoo 18', issuer: 'UBIAR', year: '2025' },
     { title: 'Generación IA', issuer: 'Eidos Global', year: '2025' },
     { title: 'Marketing Digital', issuer: 'Centro Cultural La Trinchera', year: '2025' },
     { title: 'Programa de Empleabilidad', issuer: 'Fundación EMPUJAR', year: '2024' },
   ] satisfies CertificationItem[],
 
-  softSkills: [
-    'Resolución de problemas y pensamiento lógico',
-    'Trabajo en equipo y comunicación eficaz',
-    'Adaptabilidad y aprendizaje autónomo',
-    'Proactividad y atención al detalle',
-    'Organización y gestión del tiempo',
-  ],
-
-  faq: [
-    {
-      question: '¿Qué tipo de oportunidad estás buscando hoy?',
-      answer:
-        'Busco mi primera oportunidad laboral como Desarrolladora Frontend o Full Stack Junior (React.js / Node.js), en modalidad remota o híbrida desde Rosario, donde pueda aportar desde el día uno y crecer con mentoría y buenas prácticas.',
-    },
-    {
-      question: '¿Cómo funciona este CV dinámico y sus updates diarios?',
-      answer:
-        'Está construido en Astro + Tailwind y conectado a un flujo híbrido en GitHub: puedo registrar avances diarios desde terminal en segundos (npm run update) y además un GitHub Action sincroniza automáticamente mis repositorios, lenguajes y actividad reciente para mantener el portfolio siempre vivo.',
-    },
-    {
-      question: '¿Qué valor suma tu experiencia previa en diseño y back office?',
-      answer:
-        'Haber trabajado en diseño gráfico digital (Illustrator/Canva) me da criterio visual para cuidar espaciados, jerarquías y UI responsiva. Y mi paso por back office y CRM me entrenó en prolijidad con datos, documentación y comunicación clara con clientes.',
-    },
-    {
-      question: '¿Tienes disponibilidad para entrevistas técnicas o desafíos prácticos?',
-      answer:
-        'Sí, disponibilidad inmediata. Puedes escribirme directo por WhatsApp, LinkedIn o email y coordinamos una charla o challenge técnico en menos de 24 horas.',
-    },
-  ] satisfies FaqItem[],
-
   assistantKnowledge: [
     {
-      keywords: ['react', 'frontend', 'front', 'ui', 'css', 'tailwind', 'astro'],
-      title: 'Perfil Frontend',
+      keywords: ['talently', 'skillup', 'simulacion', 'campus', 'render', 'equipo'],
+      title: 'Talently Lab · SkillUp Campus (Backend)',
       response:
-        'Brisa se especializa en interfaces responsivas con React.js, JavaScript ES6+, HTML5, CSS3 y consumo de APIs REST, combinando formación en ADA ITW con criterio visual de diseño gráfico.',
+        'Participó como Desarrolladora Backend (Node.js) en la simulación laboral de Talently Lab (Sep–Nov 2026) con un equipo de 9 personas. Implementó validaciones de API (express-validator), seguridad de autenticación (JWT/bcrypt), métricas de dashboard admin, emails con Nodemailer y estabilización CORS en Render.',
     },
     {
-      keywords: ['node', 'express', 'backend', 'back', 'api', 'rest', 'full'],
-      title: 'Perfil Full Stack & Backend',
+      keywords: ['unlimited', 'jletelier', 'colaborativo', 'privado'],
+      title: 'Proyecto Unlimited',
       response:
-        'Formada en Desarrollo Web Full Stack (Cuatro Vientos), trabaja con Node.js, Express y diseño/consumo de APIs REST. Puedes ver su Trabajo Final Integrador en el repo TFI-Back.',
+        'Colabora en el proyecto Unlimited (github.com/jletelier1/Unlimited), trabajando en equipo con flujo de ramas y Pull Requests. Como el repositorio es privado, puede mostrar una demo o recorrido técnico en entrevista.',
     },
     {
-      keywords: ['proyecto', 'proyectos', 'portfolio', 'lemax', 'adapets', 'github'],
-      title: 'Proyectos Destacados',
+      keywords: ['node', 'express', 'backend', 'postgres', 'postgresql', 'sequelize', 'jwt', 'api', 'rest'],
+      title: 'Stack Backend',
       response:
-        'Entre sus 17+ repositorios destacan Le Max Centro de Pilates (en vivo en Vercel), ADAPets (React responsive), Chulita’s Page (en vivo en Vercel) y TFI-Back (Node.js/Express).',
+        'Experiencia práctica con Node.js, Express, PostgreSQL, Sequelize, JWT, bcryptjs, express-validator, express-rate-limit, Nodemailer y despliegues en Render.',
     },
     {
-      keywords: ['odoo', 'ia', 'ai', 'certificacion', 'curso', 'cursos'],
-      title: 'Certificaciones y Plus Técnico',
+      keywords: ['react', 'frontend', 'tailwind', 'astro', 'css', 'diseno', 'ui', 'ux'],
+      title: 'Stack Frontend & Diseño',
       response:
-        'Completó Bootcamp Odoo 18 (UBIAR 2025), Generación IA (Eidos Global 2025), Marketing Digital (2025) y Programa de Empleabilidad (Fundación EMPUJAR 2024).',
+        'Formada en ADA ITW (Desarrollo Frontend) con React.js, JavaScript ES6+, Tailwind CSS, Astro y experiencia previa en diseño gráfico digital (Adobe Illustrator y Canva).',
     },
     {
-      keywords: ['disponibilidad', 'contacto', 'ubicacion', 'rosario', 'remoto', 'trabajo', 'entrevista', 'ingles'],
+      keywords: ['odoo', 'python', 'hackathon', 'ia', 'certificacion'],
+      title: 'Odoo 18, Python e IA',
+      response:
+        'Desarrolló un módulo de estacionamiento para Odoo 18 en Python durante el hackathon de UBIAR (2025) y completó Generación IA en Eidos Global.',
+    },
+    {
+      keywords: ['disponibilidad', 'contacto', 'rosario', 'remoto', 'entrevista', 'ingles', 'whatsapp'],
       title: 'Disponibilidad y Contacto',
       response:
-        'Reside en Rosario, Santa Fe (Argentina), disponible para modalidad remota o híbrida. Español nativo e Inglés A1 en progreso. Contacto directo: giavedonibrisa@gmail.com o WhatsApp +54 9 341 313-0778.',
+        'Rosario, Santa Fe (Argentina), disponible para roles Junior remotos o híbridos. Español nativo e Inglés A1 en progreso. Email: giavedonibrisa@gmail.com · WhatsApp: +54 9 341 313-0778.',
     },
   ],
 };
