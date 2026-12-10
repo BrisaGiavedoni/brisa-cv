@@ -47,7 +47,7 @@ import { profile } from '../data/profile';
         if (lower.includes('frontend') || lower.includes('react') || lower.includes('landing')) {
           buckets.push('frontend');
         }
-        if (lower.includes('talently') || lower.includes('colaborativo') || lower.includes('equipo')) {
+        if (project.teamProject || lower.includes('talently') || lower.includes('colaborativo') || lower.includes('equipo')) {
           buckets.push('collab');
         }
 

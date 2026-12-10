@@ -18,6 +18,7 @@ export interface ProjectItem {
   roleBadge: string;
   status: string;
   featured?: boolean;
+  teamProject?: boolean;
   description: string;
   stack: string[];
   repoUrl: string;
@@ -219,9 +220,10 @@ export const profile = {
     {
       name: 'SkillUp Campus · API & Plataforma EdTech',
       category: 'TALENTLY LAB · BACKEND',
-      roleBadge: 'Backend Dev (Node.js)',
+      roleBadge: 'Backend Dev (Node.js) · Equipo de 9',
       status: 'MVP Simulación Tech',
       featured: true,
+      teamProject: true,
       description:
         'MVP EdTech desarrollado en equipo de 9 personas en Talently Lab. Aporté autenticación segura (JWT + bcrypt), validación/sanitización de API, métricas de dashboard admin, emails con Nodemailer y configuración CORS/deploy en Render.',
       stack: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'JWT', 'Nodemailer'],
@@ -231,9 +233,10 @@ export const profile = {
     {
       name: 'Unlimited',
       category: 'PROYECTO COLABORATIVO',
-      roleBadge: 'Desarrollo Web',
+      roleBadge: 'Desarrollo Web · En Equipo',
       status: 'Repo Privado · Activo',
       featured: true,
+      teamProject: true,
       description:
         'Proyecto colaborativo desarrollado en equipo junto a @jletelier1. Enfoque en construcción iterativa, integración de funcionalidades y flujo profesional en GitHub.',
       stack: ['JavaScript', 'Full Stack', 'Git Workflow', 'Equipo'],
@@ -243,10 +246,11 @@ export const profile = {
     {
       name: 'Le Max Centro de Pilates',
       category: 'FRONTEND · PRODUCCIÓN',
-      roleBadge: 'Frontend & UI',
+      roleBadge: 'Frontend & UI · En Equipo',
       status: 'Online en Vercel',
+      teamProject: true,
       description:
-        'Sitio web mobile-first con animaciones fluidas en Framer Motion, modo oscuro dinámico, integración de Instagram, accesibilidad y SEO local.',
+        'Sitio web desarrollado en equipo con enfoque mobile-first, animaciones fluidas en Framer Motion, modo oscuro dinámico, integración de Instagram, accesibilidad y SEO local.',
       stack: ['React', 'Framer Motion', 'Dark Mode', 'SEO Local'],
       repoUrl: 'https://github.com/BrisaGiavedoni/Lemax_pilates',
       liveUrl: 'https://lemax-pilates.vercel.app',
@@ -254,10 +258,11 @@ export const profile = {
     {
       name: 'ADAPets',
       category: 'REACT · PRODUCCIÓN',
-      roleBadge: 'Frontend React',
+      roleBadge: 'Frontend React · En Equipo',
       status: 'Online en Netlify',
+      teamProject: true,
       description:
-        'Aplicación web de adopción de mascotas construida en React con componentes reutilizables y diseño CSS 100% responsivo.',
+        'Aplicación web de adopción de mascotas desarrollada en equipo con React, componentes reutilizables y diseño CSS 100% responsivo.',
       stack: ['React.js', 'JavaScript', 'CSS Responsivo', 'UX'],
       repoUrl: 'https://github.com/BrisaGiavedoni/ADAPets',
       liveUrl: 'https://adapets.netlify.app/',
