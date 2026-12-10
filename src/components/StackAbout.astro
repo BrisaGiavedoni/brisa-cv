@@ -1,0 +1,103 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="stack" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- About Narrative -->
+      <div class="lg:col-span-5">
+        <span class="pill-eyebrow mb-3">SOBRE MÍ</span>
+        <h2 class="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Código limpio + <span class="text-cyan-accent">atención al detalle</span>
+        </h2>
+
+        <div class="mt-5 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          {profile.about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <!-- Soft skills list -->
+        <div class="mt-6 space-y-2">
+          <span class="block font-mono text-xs font-bold tracking-wider text-[var(--accent-amber)]">
+            HABILIDADES CLAVE
+          </span>
+          <ul class="space-y-1.5 text-sm text-[var(--text-secondary)]">
+            {
+              profile.softSkills.map((skill) => (
+                <li class="flex items-center gap-2">
+                  <span class="text-[var(--accent-amber)]" aria-hidden="true">✓</span>
+                  <span>{skill}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="no-print mt-7 flex flex-wrap gap-3">
+          <a
+            href={profile.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost rounded-full px-5 py-2.5 text-xs font-semibold"
+          >
+            Ver LinkedIn ↗
+          </a>
+          <a href="#contacto" class="btn-amber rounded-full px-5 py-2.5 text-xs">
+            Conversemos →
+          </a>
+        </div>
+      </div>
+
+      <!-- 2x3 Tech Stack Matrix matching Bulletproof aesthetic -->
+      <div class="lg:col-span-7">
+        <div class="surface-card rounded-3xl p-6 sm:p-8">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+            <span class="font-mono text-xs font-bold tracking-[0.14em] text-[var(--accent-cyan)]">
+              STACK & HERRAMIENTAS DIGITALES
+            </span>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">
+              6 áreas · actualizado continuamente
+            </span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              profile.stackMatrix.map((group) => (
+                <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+                  <h3 class="mb-3 font-mono text-[11px] font-bold tracking-[0.12em] text-[var(--accent-amber)]">
+                    {group.label}
+                  </h3>
+                  <ul class="space-y-1.5 text-xs text-[var(--text-secondary)]">
+                    {group.items.map((tech) => (
+                      <li class="flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-cyan-400/80"></span>
+                        <span>{tech}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Languages bar -->
+          <div
+            class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3"
+          >
+            <span class="font-mono text-xs font-bold text-[var(--text-muted)]">IDIOMAS</span>
+            <div class="flex flex-wrap gap-3">
+              {
+                profile.about.languages.map((lang) => (
+                  <span class="font-mono text-xs text-[var(--text-primary)]">
+                    <strong>{lang.name}:</strong>{' '}
+                    <span class="text-[var(--accent-cyan)]">{lang.level}</span>
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

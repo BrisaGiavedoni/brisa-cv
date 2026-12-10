@@ -1,0 +1,106 @@
+---
+import { profile } from '../data/profile';
+
+const navLinks = [
+  { href: '#devlog', label: 'DevLog' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#formacion', label: 'Formación' },
+];
+---
+
+<header
+  class="no-print sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[color:var(--bg-surface-strong)]/85 backdrop-blur-xl"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <!-- Shield Brand Emblem -->
+    <a href="#inicio" class="group flex items-center gap-3">
+      <span
+        class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/45 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 shadow-[0_0_20px_-6px_rgba(245,158,11,0.55)] transition group-hover:scale-105"
+      >
+        <span class="font-mono text-sm font-extrabold tracking-tight text-amber-300">BG</span>
+        <span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-cyan-400 ring-2 ring-[var(--bg-canvas)]"></span>
+      </span>
+      <div class="leading-tight">
+        <span class="block font-mono text-xs font-bold tracking-[0.16em] text-[var(--text-primary)]">
+          {profile.brandHandle}
+        </span>
+        <span class="block font-mono text-[10px] tracking-wider text-[var(--text-muted)]">
+          FULL STACK CV · LIVE
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-[var(--text-secondary)] transition hover:text-[var(--accent-amber)]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href="#contacto"
+        class="btn-amber hidden rounded-full px-4 py-2 text-xs tracking-wide sm:inline-flex sm:items-center sm:gap-1.5"
+      >
+        Conversemos
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Cambiar tema claro u oscuro"
+        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)]"
+      >
+        <svg class="h-4 w-4 dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] md:hidden"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu-panel"
+    class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-4 py-4 md:hidden"
+  >
+    <nav class="flex flex-col gap-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-amber)]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#contacto" class="btn-amber mt-1 rounded-xl px-4 py-2.5 text-center text-sm">
+        Conversemos →
+      </a>
+    </nav>
+  </div>
+</header>

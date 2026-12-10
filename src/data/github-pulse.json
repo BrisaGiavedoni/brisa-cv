@@ -1,0 +1,91 @@
+{
+  "username": "BrisaGiavedoni",
+  "lastSyncedAt": "2026-12-10T21:20:52.195Z",
+  "publicRepos": 17,
+  "followers": 9,
+  "following": 13,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/211418039?v=4",
+  "topLanguages": [
+    {
+      "name": "JavaScript",
+      "count": 8,
+      "percent": 57
+    },
+    {
+      "name": "HTML",
+      "count": 4,
+      "percent": 29
+    },
+    {
+      "name": "CSS",
+      "count": 1,
+      "percent": 7
+    },
+    {
+      "name": "Python",
+      "count": 1,
+      "percent": 7
+    }
+  ],
+  "recentRepos": [
+    {
+      "name": "Mi-Portfolio",
+      "description": "Mi portfolio personal en el que presento proyectos y prácticas de programación.",
+      "language": "JavaScript",
+      "url": "https://github.com/BrisaGiavedoni/Mi-Portfolio",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2026-07-31T16:40:16Z"
+    },
+    {
+      "name": "Chulita-s-Page",
+      "description": "Repositorio público en desarrollo continuo.",
+      "language": "JavaScript",
+      "url": "https://github.com/BrisaGiavedoni/Chulita-s-Page",
+      "homepage": "https://chulita-s-page.vercel.app",
+      "stars": 0,
+      "updatedAt": "2026-05-24T21:15:21Z"
+    },
+    {
+      "name": "ADA-FRONT-AVANZADO",
+      "description": "resolucion de ejercitaciones",
+      "language": "JavaScript",
+      "url": "https://github.com/BrisaGiavedoni/ADA-FRONT-AVANZADO",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2026-03-09T15:56:55Z"
+    },
+    {
+      "name": "Frontend-APIsRest-ADA",
+      "description": "ejercitaciones del MODULO 3 de desarrollo front end",
+      "language": "HTML",
+      "url": "https://github.com/BrisaGiavedoni/Frontend-APIsRest-ADA",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2026-01-14T14:43:09Z"
+    },
+    {
+      "name": "TFI-Back",
+      "description": "Repositorio público en desarrollo continuo.",
+      "language": "JavaScript",
+      "url": "https://github.com/BrisaGiavedoni/TFI-Back",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2025-12-20T18:08:59Z"
+    },
+    {
+      "name": "Books-Champions",
+      "description": "Repositorio público en desarrollo continuo.",
+      "language": "HTML",
+      "url": "https://github.com/BrisaGiavedoni/Books-Champions",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2025-12-20T17:22:57Z"
+    }
+  ],
+  "pulseHistory": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+  ]
+}

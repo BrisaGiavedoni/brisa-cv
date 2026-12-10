@@ -1,0 +1,125 @@
+---
+import { profile } from '../data/profile';
+
+const quickPrompts = [
+  '¿Qué experiencia tienes con React?',
+  '¿Cómo trabajas con Node y APIs REST?',
+  '¿Qué proyectos tienes en producción?',
+  '¿Tienes formación en Odoo o IA?',
+  'Disponibilidad y contacto',
+];
+---
+
+<section id="asistente" class="no-print py-16 sm:py-24">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+    <div
+      class="surface-card relative overflow-hidden rounded-3xl border-amber-400/40 p-6 shadow-[0_0_55px_-22px_rgba(245,158,11,0.4)] sm:p-10"
+    >
+      <div class="mb-5 flex flex-wrap items-center gap-2.5">
+        <span class="pill-amber">BRISA.AI · EXPLORADOR DEL CV</span>
+        <span class="pill-eyebrow">⚡ RESPUESTA AL INSTANTE</span>
+      </div>
+
+      <h2 class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        ¿Reclutas talento tech? <span class="text-amber-accent">Pregúntale al CV.</span>
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        Escribe una tecnología o consulta (ej. <code>React</code>, <code>Node</code>, <code>Odoo</code>, <code>disponibilidad</code>) o prueba un atajo rápido.
+      </p>
+
+      <!-- Quick Prompt Chips -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        {
+          quickPrompts.map((prompt) => (
+            <button
+              type="button"
+              data-quick-prompt={prompt}
+              class="cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-amber-400/60 hover:text-[var(--accent-amber)]"
+            >
+              {prompt}
+            </button>
+          ))
+        }
+      </div>
+
+      <form id="cv-assistant-form" class="mt-5 space-y-3">
+        <label for="cv-question" class="sr-only">Escribe tu consulta sobre el perfil de Brisa</label>
+        <textarea
+          id="cv-question"
+          rows="2"
+          placeholder="Ej: ¿Qué proyectos hiciste con React y tenés disponibilidad para remoto?"
+          class="w-full resize-none rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/70 px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-amber-400 focus:outline-none"
+        ></textarea>
+        <button
+          type="submit"
+          class="btn-amber w-full cursor-pointer rounded-2xl px-6 py-3.5 text-sm tracking-wide"
+        >
+          Consultar perfil →
+        </button>
+      </form>
+
+      <div
+        id="cv-assistant-output"
+        class="mt-5 hidden rounded-2xl border border-cyan-400/35 bg-[var(--bg-elevated)] p-4 sm:p-5"
+        aria-live="polite"
+      >
+        <div class="mb-1 flex items-center justify-between font-mono text-[11px]">
+          <span id="cv-assistant-title" class="font-bold text-[var(--accent-cyan)]">RESUMEN</span>
+          <span class="text-[var(--text-muted)]">// profile.ts</span>
+        </div>
+        <p id="cv-assistant-text" class="text-sm leading-relaxed text-[var(--text-primary)]"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ knowledge: profile.assistantKnowledge, fallbackName: profile.shortName }}>
+  (() => {
+    const form = document.getElementById('cv-assistant-form');
+    const input = document.getElementById('cv-question');
+    const output = document.getElementById('cv-assistant-output');
+    const titleEl = document.getElementById('cv-assistant-title');
+    const textEl = document.getElementById('cv-assistant-text');
+    const quickButtons = document.querySelectorAll('[data-quick-prompt]');
+
+    if (!form || !input || !output || !titleEl || !textEl) return;
+
+    const normalize = (str) =>
+      str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const answerQuery = (raw) => {
+      const q = normalize(raw.trim());
+      if (!q) return;
+
+      const matches = knowledge.filter((item) =>
+        item.keywords.some((kw) => q.includes(normalize(kw)))
+      );
+
+      output.classList.remove('hidden');
+      if (matches.length > 0) {
+        titleEl.textContent = matches.map((m) => m.title).join(' · ');
+        textEl.textContent = matches.map((m) => m.response).join(' ');
+      } else {
+        titleEl.textContent = `Resumen general · ${fallbackName}`;
+        textEl.textContent =
+          'Brisa Naiara Giavedoni es Desarrolladora Full Stack Junior (React.js, Node.js, Express) en Rosario, Argentina, con formación en ADA ITW y Cuatro Vientos, experiencia en diseño gráfico digital y CRM, y disponibilidad inmediata para sumarse a un equipo tech.';
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      answerQuery(input.value);
+    });
+
+    quickButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-quick-prompt') || '';
+        input.value = prompt;
+        answerQuery(prompt);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "2026-12-10-lanzamiento-cv",
+    "date": "2026-12-10",
+    "type": "proyecto",
+    "title": "Lanzamiento de mi CV Dinámico en Astro + Tailwind",
+    "summary": "Diseñé y armé mi portfolio dinámico con modo oscuro/claro, grilla técnica, explorador interactivo para recruiters y flujo automatizado de updates diarios en GitHub.",
+    "tags": ["Astro", "Tailwind", "GitHub Actions", "Cloudflare Pages"]
+  },
+  {
+    "id": "2026-12-09-repaso-react",
+    "date": "2026-12-09",
+    "type": "codigo",
+    "title": "Refuerzo de hooks personalizados y consumo de APIs REST",
+    "summary": "Practiqué manejo de estados de carga, error y paginación limpia en componentes React reutilizables.",
+    "tags": ["React.js", "REST API", "Clean Code"]
+  },
+  {
+    "id": "2026-12-08-node-express",
+    "date": "2026-12-08",
+    "type": "aprendizaje",
+    "title": "Buenas prácticas de middlewares y validación en Express",
+    "summary": "Documenté patrones de manejo centralizado de errores y estructura modular de rutas para proyectos Node.js.",
+    "tags": ["Node.js", "Express", "Backend"]
+  }
+]

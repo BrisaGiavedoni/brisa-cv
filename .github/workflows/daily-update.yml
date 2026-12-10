@@ -1,0 +1,62 @@
+name: Daily CV & GitHub Pulse Update
+
+on:
+  schedule:
+    # Todos los días a las 13:00 UTC (10:00 AM hora Argentina)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'Tipo de entrada (codigo, proyecto, aprendizaje)'
+        required: false
+        default: 'codigo'
+      title:
+        description: 'Título opcional del avance de hoy (dejar vacío para auto-sync / cola)'
+        required: false
+        default: ''
+      summary:
+        description: 'Resumen opcional del avance de hoy'
+        required: false
+        default: ''
+      tags:
+        description: 'Tags opcionales separados por coma (ej: React.js, Node.js)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run daily GitHub sync & DevLog update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: BrisaGiavedoni
+          UPDATE_TYPE: ${{ github.event.inputs.type }}
+          UPDATE_TITLE: ${{ github.event.inputs.title }}
+          UPDATE_SUMMARY: ${{ github.event.inputs.summary }}
+          UPDATE_TAGS: ${{ github.event.inputs.tags }}
+        run: npm run update:auto
+
+      - name: Commit and push daily update
+        run: |
+          git config user.name "BrisaGiavedoni"
+          git config user.email "giavedonibrisa@gmail.com"
+          git add src/data/github-pulse.json src/data/devlog.json src/data/update-queue.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos hoy."
+          else
+            DATE=$(date -u +%Y-%m-%d)
+            git commit -m "chore(pulse): daily CV & GitHub update ($DATE)"
+            git push
+          fi

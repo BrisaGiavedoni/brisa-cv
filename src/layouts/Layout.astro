@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.shortName} · ${profile.role}`,
+  description = profile.hero.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070c17" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('brisa-cv-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="circuit-bg antialiased selection:bg-amber-400/30 selection:text-amber-200">
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const setTheme = (next) => {
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('brisa-cv-theme', next);
+          } catch {}
+          document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+          });
+        };
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+          });
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuPanel = document.getElementById('mobile-menu-panel');
+        if (menuBtn && menuPanel) {
+          menuBtn.addEventListener('click', () => {
+            const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!expanded));
+            menuPanel.classList.toggle('hidden', expanded);
+          });
+          menuPanel.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+              menuBtn.setAttribute('aria-expanded', 'false');
+              menuPanel.classList.add('hidden');
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
