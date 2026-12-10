@@ -67,7 +67,7 @@ export const profile = {
     headlineMid: ' y son fáciles de usar para ',
     headlineEnd: 'personas reales.',
     description:
-      'Sin jerga innecesaria: me encargo tanto de lo que el usuario ve y toca como de la lógica interna que hace que todo ande seguro y sin fallas. Ya trabajé en equipos reales cumpliendo entregas, traigo experiencia en diseño y atención a clientes, y aprendo todos los días.',
+      'Me encargo tanto de lo que el usuario ve y toca como de la lógica interna que hace que todo ande seguro y sin fallas. Ya trabajé en equipos reales cumpliendo entregas, traigo experiencia en diseño y atención a clientes, y aprendo todos los días.',
     whyReasons: [
       {
         num: '01',
