@@ -137,6 +137,22 @@ export const profile = {
       repoUrl: 'https://github.com/jletelier1/Unlimited',
     },
     {
+      id: 'hackathon-odoo',
+      badge: 'HACKATHON ERP',
+      role: 'Desarrolladora Módulo Odoo 18 (Python)',
+      company: 'Hackathon UBIAR · Módulo Estacionamiento',
+      period: '2025',
+      type: 'tech',
+      summary:
+        'Desarrollo de un módulo completo e instalable para Odoo 18 orientado a la gestión operativa de estacionamientos durante el hackathon de UBIAR.',
+      highlights: [
+        'Modelé la lógica de negocio en Python para registro de entradas/salidas con fecha y hora, asignación de lugares y validación de disponibilidad.',
+        'Implementé verificación automática de mensualidades de clientes, resumen de ocupación (totales, ocupados y libres), vistas XML y reglas de acceso (ir.model.access.csv).',
+      ],
+      tags: ['Python', 'Odoo 18', 'XML Views', 'ORM / ACL', 'Hackathon'],
+      repoUrl: 'https://github.com/BrisaGiavedoni/modulo-estacionamiento-odoo18',
+    },
+    {
       id: 'encanto',
       badge: 'DISEÑO DIGITAL',
       role: 'Diseñadora Gráfica Digital',
@@ -231,11 +247,11 @@ export const profile = {
     {
       name: 'Módulo Estacionamiento · Odoo 18',
       category: 'HACKATHON · ERP PYTHON',
-      roleBadge: 'Odoo & Python',
+      roleBadge: 'Python & Odoo 18',
       status: 'Hackathon UBIAR',
       description:
-        'Módulo personalizado de gestión de estacionamiento desarrollado sobre Odoo 18 durante hackathon técnico.',
-      stack: ['Python', 'Odoo 18', 'ERP', 'Modelado de datos'],
+        'Módulo instalable para Odoo 18 desarrollado en hackathon: registro de entrada/salida de vehículos, asignación de plazas disponibles, validación de mensualidades, tablero de ocupación, vistas XML y seguridad ACL.',
+      stack: ['Python', 'Odoo 18', 'XML Views', 'ORM / ACL'],
       repoUrl: 'https://github.com/BrisaGiavedoni/modulo-estacionamiento-odoo18',
     },
     {
@@ -333,10 +349,10 @@ export const profile = {
         'Formada en ADA ITW (Desarrollo Frontend) con React.js, JavaScript ES6+, Tailwind CSS, Astro y experiencia previa en diseño gráfico digital (Adobe Illustrator y Canva).',
     },
     {
-      keywords: ['odoo', 'python', 'hackathon', 'ia', 'certificacion'],
-      title: 'Odoo 18, Python e IA',
+      keywords: ['odoo', 'python', 'hackathon', 'estacionamiento', 'ubiar', 'ia', 'certificacion'],
+      title: 'Hackathon Odoo 18 (Python) e IA',
       response:
-        'Desarrolló un módulo de estacionamiento para Odoo 18 en Python durante el hackathon de UBIAR (2025) y completó Generación IA en Eidos Global.',
+        'En el hackathon de UBIAR (2025) desarrolló desde cero un módulo instalable para Odoo 18 en Python (gestión de estacionamiento con movimientos, disponibilidad de lugares, control de mensualidades, vistas XML y ACL). Además completó Generación IA en Eidos Global.',
     },
     {
       keywords: ['disponibilidad', 'contacto', 'rosario', 'remoto', 'entrevista', 'ingles', 'whatsapp'],
