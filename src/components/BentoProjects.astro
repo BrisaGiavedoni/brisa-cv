@@ -96,7 +96,7 @@ import { profile } from '../data/profile';
                   rel="noopener noreferrer"
                   class="font-bold text-[var(--accent-pink)] hover:underline"
                 >
-                  Ver en producción →
+                  {project.liveUrl.includes('github.com') ? 'Ver carpeta Backend →' : 'Ver demo en vivo →'}
                 </a>
               )}
               <a

@@ -152,7 +152,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
           rel="noopener noreferrer"
           class="btn-soft rounded-full px-4 py-2 font-mono text-xs font-semibold"
         >
-          API en Render ↗
+          Código Backend ↗
         </a>
       </div>
     </div>
@@ -217,7 +217,7 @@ const featuredProjects = profile.projects.filter((p) => p.featured);
                 rel="noopener noreferrer"
                 class="font-bold text-[var(--accent-pink)] hover:underline"
               >
-                Ver en vivo →
+                {project.liveUrl.includes('github.com') ? 'Ver código Backend →' : 'Ver demo en vivo →'}
               </a>
             )}
           </div>

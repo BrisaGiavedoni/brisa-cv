@@ -86,7 +86,7 @@ export const profile = {
       'Estabilización de errores, logs, CORS y despliegue público en Render',
     ],
     repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
-    apiUrl: 'https://skillup-campus-api.onrender.com/health',
+    apiUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus/tree/main/backend',
   },
 
   about: {
@@ -118,7 +118,7 @@ export const profile = {
       ],
       tags: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'JWT', 'Nodemailer', 'Render'],
       repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
-      liveUrl: 'https://skillup-campus-api.onrender.com/health',
+      liveUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus/tree/main/backend',
     },
     {
       id: 'unlimited',
@@ -203,13 +203,13 @@ export const profile = {
       name: 'SkillUp Campus · API & Plataforma EdTech',
       category: 'TALENTLY LAB · BACKEND',
       roleBadge: 'Backend Dev (Node.js)',
-      status: 'API en Producción (Render)',
+      status: 'MVP Simulación Tech',
       featured: true,
       description:
-        'MVP EdTech desarrollado en equipo de 9 personas en Talently Lab. Aporté autenticación segura (JWT + bcrypt), validación/sanitización de API, métricas de dashboard admin, emails con Nodemailer y estabilización CORS en Render.',
+        'MVP EdTech desarrollado en equipo de 9 personas en Talently Lab. Aporté autenticación segura (JWT + bcrypt), validación/sanitización de API, métricas de dashboard admin, emails con Nodemailer y configuración CORS/deploy en Render.',
       stack: ['Node.js', 'Express', 'PostgreSQL', 'Sequelize', 'JWT', 'Nodemailer'],
       repoUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus',
-      liveUrl: 'https://skillup-campus-api.onrender.com/health',
+      liveUrl: 'https://github.com/Talently-Lab/S2626-SkillUp-Campus/tree/main/backend',
     },
     {
       name: 'Unlimited',
@@ -256,14 +256,13 @@ export const profile = {
     },
     {
       name: "Chulita's Page",
-      category: 'LANDING · PRODUCCIÓN',
+      category: 'LANDING · REACT',
       roleBadge: 'Frontend',
-      status: 'Online en Vercel',
+      status: 'Código en GitHub',
       description:
         'Landing web responsiva enfocada en identidad visual, navegación directa y experiencia fluida en dispositivos móviles.',
-      stack: ['JavaScript', 'HTML5', 'CSS3', 'Responsive'],
+      stack: ['React', 'Vite', 'JavaScript', 'CSS Modular'],
       repoUrl: 'https://github.com/BrisaGiavedoni/Chulita-s-Page',
-      liveUrl: 'https://chulita-s-page.vercel.app',
     },
   ] satisfies ProjectItem[],
 
