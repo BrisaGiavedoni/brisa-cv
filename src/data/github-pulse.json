@@ -1,7 +1,7 @@
 {
   "username": "BrisaGiavedoni",
-  "lastSyncedAt": "2026-12-10T21:47:26.650Z",
-  "publicRepos": 18,
+  "lastSyncedAt": "2026-12-12T06:27:51.975Z",
+  "publicRepos": 19,
   "followers": 9,
   "following": 13,
   "avatarUrl": "https://avatars.githubusercontent.com/u/211418039?v=4",
@@ -9,27 +9,27 @@
     {
       "name": "JavaScript",
       "count": 8,
-      "percent": 53
+      "percent": 50
     },
     {
       "name": "HTML",
       "count": 4,
-      "percent": 27
+      "percent": 25
     },
     {
       "name": "Astro",
-      "count": 1,
-      "percent": 7
+      "count": 2,
+      "percent": 13
     },
     {
       "name": "CSS",
       "count": 1,
-      "percent": 7
+      "percent": 6
     },
     {
       "name": "Python",
       "count": 1,
-      "percent": 7
+      "percent": 6
     }
   ],
   "recentRepos": [
@@ -38,9 +38,18 @@
       "description": "CV dinámico de Brisa Naiara Giavedoni (Astro + Tailwind) con updates diarios automáticos en GitHub",
       "language": "Astro",
       "url": "https://github.com/BrisaGiavedoni/brisa-cv",
-      "homepage": "",
+      "homepage": "https://brisa-cv.vercel.app",
+      "stars": 1,
+      "updatedAt": "2026-12-11T00:22:15Z"
+    },
+    {
+      "name": "brisa-marketing",
+      "description": "Portfolio de Marketing Digital, Community Management y Diseño de Contenidos — Bri Crea (Brisa Giavedoni)",
+      "language": "Astro",
+      "url": "https://github.com/BrisaGiavedoni/brisa-marketing",
+      "homepage": "https://brisa-marketing.vercel.app",
       "stars": 0,
-      "updatedAt": "2026-12-10T21:46:40Z"
+      "updatedAt": "2026-12-10T23:28:57Z"
     },
     {
       "name": "Mi-Portfolio",
@@ -77,20 +86,12 @@
       "homepage": "",
       "stars": 0,
       "updatedAt": "2026-01-14T14:43:09Z"
-    },
-    {
-      "name": "TFI-Back",
-      "description": "Repositorio público en desarrollo continuo.",
-      "language": "JavaScript",
-      "url": "https://github.com/BrisaGiavedoni/TFI-Back",
-      "homepage": "",
-      "stars": 0,
-      "updatedAt": "2025-12-20T18:08:59Z"
     }
   ],
   "pulseHistory": [
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-12"
   ]
 }

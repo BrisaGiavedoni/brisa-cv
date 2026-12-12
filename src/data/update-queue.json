@@ -1,15 +1,5 @@
 [
   {
-    "type": "codigo",
-    "title": "Práctica de filtros y búsqueda instantánea en JavaScript ES6+",
-    "summary": "Implementé normalización de tildes y filtrado en cliente sin dependencias externas para mantener la carga rápida.",
-    "tags": [
-      "JavaScript",
-      "Frontend",
-      "Performance"
-    ]
-  },
-  {
     "type": "aprendizaje",
     "title": "Diseño de endpoints REST consistentes con Node.js y Express",
     "summary": "Estandaricé códigos de estado HTTP, validación de parámetros y respuestas JSON predecibles para consumir desde frontend.",

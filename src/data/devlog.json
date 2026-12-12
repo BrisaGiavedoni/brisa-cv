@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-12-practica-de-filtros-y-busqueda-instantanea",
+    "date": "2026-12-12",
+    "type": "codigo",
+    "title": "Práctica de filtros y búsqueda instantánea en JavaScript ES6+",
+    "summary": "Implementé normalización de tildes y filtrado en cliente sin dependencias externas para mantener la carga rápida.",
+    "tags": [
+      "JavaScript",
+      "Frontend",
+      "Performance"
+    ]
+  },
+  {
     "id": "2026-12-10-optimizacion-de-accesibilidad-aria-y-tecla",
     "date": "2026-12-10",
     "type": "aprendizaje",
