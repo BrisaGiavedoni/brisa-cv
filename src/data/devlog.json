@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-13-diseno-de-endpoints-rest-consistentes-con-",
+    "date": "2026-12-13",
+    "type": "aprendizaje",
+    "title": "Diseño de endpoints REST consistentes con Node.js y Express",
+    "summary": "Estandaricé códigos de estado HTTP, validación de parámetros y respuestas JSON predecibles para consumir desde frontend.",
+    "tags": [
+      "Node.js",
+      "Express",
+      "REST API"
+    ]
+  },
+  {
     "id": "2026-12-12-practica-de-filtros-y-busqueda-instantanea",
     "date": "2026-12-12",
     "type": "codigo",
