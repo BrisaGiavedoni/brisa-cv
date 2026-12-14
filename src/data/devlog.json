@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-14-revision-responsive-mobile-first-y-seo-tec",
+    "date": "2026-12-14",
+    "type": "proyecto",
+    "title": "Revisión responsive mobile-first y SEO técnico en portfolios",
+    "summary": "Audité etiquetas OpenGraph, jerarquía de encabezados y tiempos de carga estáticos para Cloudflare Pages y Vercel.",
+    "tags": [
+      "SEO",
+      "Responsive",
+      "Astro"
+    ]
+  },
+  {
     "id": "2026-12-13-diseno-de-endpoints-rest-consistentes-con-",
     "date": "2026-12-13",
     "type": "aprendizaje",

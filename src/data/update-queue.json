@@ -1,15 +1,5 @@
 [
   {
-    "type": "proyecto",
-    "title": "Revisión responsive mobile-first y SEO técnico en portfolios",
-    "summary": "Audité etiquetas OpenGraph, jerarquía de encabezados y tiempos de carga estáticos para Cloudflare Pages y Vercel.",
-    "tags": [
-      "SEO",
-      "Responsive",
-      "Astro"
-    ]
-  },
-  {
     "type": "aprendizaje",
     "title": "Automatización de flujos CI/CD con GitHub Actions",
     "summary": "Configuré jobs programados y disparadores manuales para mantener métricas y bitácoras sincronizadas automáticamente.",
