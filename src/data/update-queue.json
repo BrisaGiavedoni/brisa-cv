@@ -1,12 +1,1 @@
-[
-  {
-    "type": "aprendizaje",
-    "title": "Automatización de flujos CI/CD con GitHub Actions",
-    "summary": "Configuré jobs programados y disparadores manuales para mantener métricas y bitácoras sincronizadas automáticamente.",
-    "tags": [
-      "GitHub Actions",
-      "CI/CD",
-      "Automatización"
-    ]
-  }
-]
+[]

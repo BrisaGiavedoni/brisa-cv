@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-15-automatizacion-de-flujos-ci-cd-con-github-",
+    "date": "2026-12-15",
+    "type": "aprendizaje",
+    "title": "Automatización de flujos CI/CD con GitHub Actions",
+    "summary": "Configuré jobs programados y disparadores manuales para mantener métricas y bitácoras sincronizadas automáticamente.",
+    "tags": [
+      "GitHub Actions",
+      "CI/CD",
+      "Automatización"
+    ]
+  },
+  {
     "id": "2026-12-14-revision-responsive-mobile-first-y-seo-tec",
     "date": "2026-12-14",
     "type": "proyecto",
