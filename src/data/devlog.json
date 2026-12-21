@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-21-sync-github",
+    "date": "2026-12-21",
+    "type": "sync",
+    "title": "Sincronización diaria de GitHub (19 repos)",
+    "summary": "Pulso automático actualizado: 19 repositorios públicos sincronizados. Repositorio más reciente en foco: brisa-cv.",
+    "tags": [
+      "GitHub Actions",
+      "AutoSync",
+      "JavaScript"
+    ]
+  },
+  {
     "id": "2026-12-20-sync-github",
     "date": "2026-12-20",
     "type": "sync",
